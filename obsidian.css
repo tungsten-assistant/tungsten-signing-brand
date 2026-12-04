@@ -69,11 +69,45 @@ html.dark,
 @keyframes tngPopoverBloom {
   0% {
     opacity: 0;
-    transform: translate3d(0, 6px, 0) scale(0.97, 0.95);
+    transform: translate3d(0, 6px, 0) scale(0.96, 0.94);
   }
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+}
+
+@keyframes tngDialogBloom {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.965, 0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+}
+
+@keyframes tngMenuItemCascade {
+  0% {
+    opacity: 0;
+    transform: translate3d(-5px, 4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes tngCheckPop {
+  0% {
+    transform: scale(0.82);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
   }
 }
 
@@ -584,7 +618,161 @@ body.documenso-branded,
 }
 
 /* ==========================================================================
-   DIALOGS, MENUS & POPOVERS (Obsidian Optical Glass + Bloom Entrance)
+   THREE-DOTS ACTION BUTTONS, CHECKBOXES, AVATARS & PAGINATION (12 Principles)
+   ========================================================================== */
+table tbody button[aria-haspopup="menu"] {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+  border: 1px solid transparent !important;
+  background: transparent;
+  color: #a8a49c;
+  transform-origin: center center;
+  transition:
+    background 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+table tbody button[aria-haspopup="menu"] svg {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+}
+
+@media (hover: hover) {
+  table tbody button[aria-haspopup="menu"]:hover {
+    background: rgba(11, 13, 20, 0.92) !important;
+    border-color: rgba(245, 125, 32, 0.72) !important;
+    color: #f4efe5 !important;
+    transform: translateY(-1px);
+    box-shadow:
+      0 8px 20px rgba(0, 0, 0, 0.42),
+      0 0 0 3px rgba(245, 125, 32, 0.13),
+      inset 0 1px 0 rgba(107, 212, 255, 0.16);
+  }
+
+  table tbody button[aria-haspopup="menu"]:hover svg {
+    color: #f57d20;
+    transform: scale(1.12);
+  }
+}
+
+table tbody button[aria-haspopup="menu"][data-state="open"] {
+  background: rgba(245, 125, 32, 0.14) !important;
+  border-color: rgba(245, 125, 32, 0.8) !important;
+  color: #fec111 !important;
+  box-shadow: 0 0 0 3px rgba(245, 125, 32, 0.16);
+}
+
+table tbody button[aria-haspopup="menu"]:active {
+  transform: translateY(1px) scale(1.04, 0.93) !important;
+  transition-duration: 70ms !important;
+}
+
+/* Checkboxes: anticipation hover + spring check pop + squash on click */
+button[role="checkbox"] {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  background: rgba(7, 8, 12, 0.82);
+  transform-origin: center center;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  button[role="checkbox"]:hover {
+    border-color: rgba(245, 125, 32, 0.8) !important;
+    transform: scale(1.1);
+    box-shadow: 0 0 0 3px rgba(245, 125, 32, 0.14);
+  }
+}
+
+button[role="checkbox"][data-state="checked"] {
+  background: #f57d20 !important;
+  border-color: #f57d20 !important;
+  color: #101216 !important;
+  animation: tngCheckPop 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+button[role="checkbox"]:active {
+  transform: scale(0.88) !important;
+  transition-duration: 65ms !important;
+}
+
+/* Recipient avatar pills in table */
+table tbody button[aria-haspopup="dialog"]:not(.bg-primary) {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
+}
+
+@media (hover: hover) {
+  table tbody button[aria-haspopup="dialog"]:not(.bg-primary):hover {
+    transform: translateY(-2px) scale(1.06);
+    filter: drop-shadow(0 6px 14px rgba(245, 125, 32, 0.22));
+  }
+}
+
+table tbody button[aria-haspopup="dialog"]:not(.bg-primary):active {
+  transform: scale(0.95) !important;
+  transition-duration: 65ms !important;
+}
+
+/* Pagination controls & Rows-per-page select */
+button[aria-label^="Go to"],
+main button[role="combobox"] {
+  background: rgba(7, 8, 12, 0.82) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  border-radius: 10px !important;
+  color: #f4efe5 !important;
+  transform-origin: center center;
+  transition:
+    background 200ms ease,
+    border-color 200ms ease,
+    box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button[aria-label^="Go to"] svg {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+}
+
+@media (hover: hover) {
+  button[aria-label^="Go to"]:not(:disabled):hover,
+  main button[role="combobox"]:hover {
+    background: rgba(11, 13, 20, 0.94) !important;
+    border-color: rgba(245, 125, 32, 0.78) !important;
+    transform: translateY(-1.5px);
+    box-shadow:
+      0 8px 20px rgba(0, 0, 0, 0.4),
+      0 0 0 3px rgba(245, 125, 32, 0.13);
+  }
+
+  button[aria-label*="next"]:not(:disabled):hover svg,
+  button[aria-label*="last"]:not(:disabled):hover svg {
+    color: #f57d20;
+    transform: translateX(2px);
+  }
+
+  button[aria-label*="previous"]:not(:disabled):hover svg,
+  button[aria-label*="first"]:not(:disabled):hover svg {
+    color: #f57d20;
+    transform: translateX(-2px);
+  }
+}
+
+button[aria-label^="Go to"]:not(:disabled):active,
+main button[role="combobox"]:active {
+  transform: translateY(1px) scale(1.02, 0.96) !important;
+  transition-duration: 70ms !important;
+}
+
+/* ==========================================================================
+   DIALOGS, MENUS & POPOVERS (Obsidian Optical Glass + Staggered Follow-Through)
    ========================================================================== */
 [role="dialog"] {
   background: linear-gradient(180deg, rgba(12, 14, 21, 0.92) 0%, rgba(9, 10, 15, 0.97) 100%) !important;
@@ -597,6 +785,18 @@ body.documenso-branded,
     inset 0 -1px 0 rgba(36, 128, 255, 0.2),
     0 28px 64px rgba(0, 0, 0, 0.75) !important;
   color: #f4efe5;
+  animation: tngDialogBloom 300ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+[role="dialog"] > button[type="button"]:last-child svg {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+}
+
+@media (hover: hover) {
+  [role="dialog"] > button[type="button"]:last-child:hover svg {
+    color: #f57d20;
+    transform: rotate(90deg);
+  }
 }
 
 [role="menu"],
@@ -605,12 +805,70 @@ body.documenso-branded,
   background: linear-gradient(180deg, rgba(14, 16, 24, 0.94) 0%, rgba(9, 10, 15, 0.98) 100%) !important;
   backdrop-filter: blur(26px) saturate(155%);
   -webkit-backdrop-filter: blur(26px) saturate(155%);
-  border: 1px solid rgba(107, 212, 255, 0.2) !important;
+  border: 1px solid rgba(107, 212, 255, 0.22) !important;
   border-radius: 16px !important;
+  padding: 6px !important;
   box-shadow:
-    inset 0 1px 0 rgba(107, 212, 255, 0.14),
-    0 20px 46px rgba(0, 0, 0, 0.68) !important;
-  animation: tngPopoverBloom 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    inset 0 1px 0 rgba(107, 212, 255, 0.16),
+    inset 0 -1px 0 rgba(36, 128, 255, 0.16),
+    0 22px 50px rgba(0, 0, 0, 0.72) !important;
+  transform-origin: var(--radix-popper-transform-origin, top right);
+  animation: tngPopoverBloom 220ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+/* Menu items & options: staggered cascade + smooth horizontal secondary glide + press squash */
+[role="menuitem"],
+[role="option"],
+[cmdk-item] {
+  border-radius: 10px !important;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  animation: tngMenuItemCascade 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[role="menuitem"]:nth-child(1), [role="option"]:nth-child(1) { animation-delay: 15ms; }
+[role="menuitem"]:nth-child(2), [role="option"]:nth-child(2) { animation-delay: 30ms; }
+[role="menuitem"]:nth-child(3), [role="option"]:nth-child(3) { animation-delay: 45ms; }
+[role="menuitem"]:nth-child(4), [role="option"]:nth-child(4) { animation-delay: 60ms; }
+[role="menuitem"]:nth-child(5), [role="option"]:nth-child(5) { animation-delay: 75ms; }
+[role="menuitem"]:nth-child(6), [role="option"]:nth-child(6) { animation-delay: 90ms; }
+[role="menuitem"]:nth-child(7), [role="option"]:nth-child(7) { animation-delay: 105ms; }
+[role="menuitem"]:nth-child(8), [role="option"]:nth-child(8) { animation-delay: 120ms; }
+[role="menuitem"]:nth-child(9), [role="option"]:nth-child(9) { animation-delay: 135ms; }
+[role="menuitem"]:nth-child(10), [role="option"]:nth-child(10) { animation-delay: 150ms; }
+
+[role="menuitem"] svg,
+[role="option"] svg,
+[cmdk-item] svg {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+}
+
+[role="menuitem"][data-highlighted]:not([data-disabled]),
+[role="menuitem"]:not([data-disabled]):hover,
+[role="option"][data-highlighted]:not([data-disabled]),
+[role="option"]:not([data-disabled]):hover,
+[cmdk-item][aria-selected="true"] {
+  background: rgba(245, 125, 32, 0.14) !important;
+  color: #faf6ee !important;
+  transform: translateX(3px);
+}
+
+[role="menuitem"][data-highlighted]:not([data-disabled]) svg,
+[role="menuitem"]:not([data-disabled]):hover svg,
+[role="option"][data-highlighted]:not([data-disabled]) svg,
+[role="option"]:not([data-disabled]):hover svg,
+[cmdk-item][aria-selected="true"] svg {
+  color: #f57d20 !important;
+  transform: scale(1.08);
+}
+
+[role="menuitem"]:not([data-disabled]):active,
+[role="option"]:not([data-disabled]):active,
+[cmdk-item]:active {
+  transform: translateX(3px) scale(0.985) !important;
+  transition-duration: 65ms !important;
 }
 
 /* ==========================================================================
@@ -770,9 +1028,27 @@ main:has(img[alt="background pattern"]) form fieldset button:not(:first-of-type)
   main > div.max-w-screen-xl,
   main > div > div.max-w-screen-xl,
   table tbody tr,
+  [role="dialog"],
   [role="menu"],
   [role="listbox"],
   [data-radix-popper-content-wrapper] > div,
+  [role="menuitem"],
+  [role="menuitem"]:not([data-disabled]):active,
+  [role="option"],
+  [role="option"]:not([data-disabled]):active,
+  [cmdk-item],
+  [cmdk-item]:active,
+  table tbody button[aria-haspopup="menu"],
+  table tbody button[aria-haspopup="menu"]:active,
+  button[role="checkbox"],
+  button[role="checkbox"][data-state="checked"],
+  button[role="checkbox"]:active,
+  table tbody button[aria-haspopup="dialog"]:not(.bg-primary),
+  table tbody button[aria-haspopup="dialog"]:not(.bg-primary):active,
+  button[aria-label^="Go to"],
+  button[aria-label^="Go to"]:not(:disabled):active,
+  main button[role="combobox"],
+  main button[role="combobox"]:active,
   header.sticky a,
   header.sticky button,
   header.sticky button:active,
