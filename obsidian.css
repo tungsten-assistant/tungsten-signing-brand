@@ -192,30 +192,19 @@ html.dark,
   }
 }
 
-/* Command+K Spotlight palette entrance: anticipation arc + subtle squash-and-stretch + follow-through */
+/* Command+K Spotlight palette entrance: solid unified glass arc + subtle squash-and-stretch */
 @keyframes tngCmdPaletteIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, -16px, 0) scale(0.945, 1.035);
+    transform: translate3d(0, -12px, 0) scale(0.958, 1.024);
   }
-  64% {
+  66% {
     opacity: 1;
-    transform: translate3d(0, 2px, 0) scale(1.008, 0.994);
+    transform: translate3d(0, 1.5px, 0) scale(1.005, 0.996);
   }
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1, 1);
-  }
-}
-
-@keyframes tngCmdSectionIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 6px, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -994,30 +983,34 @@ main button[role="combobox"]:active {
    DIALOGS, COMMAND+K SPOTLIGHT & WEBSPACE DEPTH STAGING (12 Principles)
    ========================================================================== */
 
-/* Staging & Depth: smoothly depress, scale down, dim, and blur the entire webspace behind open modals & mobile drawers */
+/* Staging & Depth: depress header and main individually so position:sticky NEVER detaches when scrolled */
 body[data-scroll-locked] {
   padding-right: 0 !important;
   margin-right: 0 !important;
   --removed-body-scroll-bar-size: 0px !important;
 }
 
-body > div:has(main) {
+header.sticky,
+body > div:has(main) main {
   transform-origin: center top;
   transition:
-    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-body:has([role="dialog"][data-state="open"]) > div:has(main),
-body:has([role="dialog"]:not([data-state="closed"])) > div:has(main) {
-  transform: scale(0.972) translate3d(0, 6px, 0);
-  filter: blur(6px) brightness(0.54) saturate(0.84);
+body:has([role="dialog"][data-state="open"]) header.sticky,
+body:has([role="dialog"]:not([data-state="closed"])) header.sticky,
+body:has([role="dialog"][data-state="open"]) > div:has(main) main,
+body:has([role="dialog"]:not([data-state="closed"])) > div:has(main) main {
+  transform: scale(0.976) translate3d(0, 4px, 0);
+  filter: blur(5px) brightness(0.56) saturate(0.85);
 }
 
 @media (max-width: 639px) {
-  body:has([data-radix-popper-content-wrapper] > [role="menu"].w-52) > div:has(main) {
-    transform: scale(0.966) translate3d(0, 6px, 0);
-    filter: blur(5px) brightness(0.56) saturate(0.84);
+  body:has([data-radix-popper-content-wrapper] > [role="menu"].w-52) header.sticky,
+  body:has([data-radix-popper-content-wrapper] > [role="menu"].w-52) > div:has(main) main {
+    transform: scale(0.968) translate3d(0, 4px, 0);
+    filter: blur(5px) brightness(0.56) saturate(0.85);
   }
 }
 
@@ -1028,7 +1021,7 @@ div.fixed.inset-0.z-50.bg-background\/80 {
   background: rgba(2, 4, 10, 0.72) !important;
   backdrop-filter: blur(12px) saturate(140%) !important;
   -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
-  animation: tngScrimFade 260ms ease-out both;
+  animation: tngScrimFade 180ms ease-out both;
 }
 
 [role="dialog"] {
@@ -1063,7 +1056,7 @@ div.fixed.inset-0.z-50.bg-background\/80 {
     0 36px 90px rgba(0, 0, 0, 0.86),
     0 10px 28px rgba(0, 0, 0, 0.56) !important;
   transform-origin: center top;
-  animation: tngCmdPaletteIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  animation: tngCmdPaletteIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
 }
 
 [role="dialog"]:has([cmdk-root]) [cmdk-root] {
@@ -1131,13 +1124,12 @@ div.fixed.inset-0.z-50.bg-background\/80 {
   transition-duration: 65ms;
 }
 
-/* Filter tabs (All / Settings) with overlapping entrance */
+/* Filter tabs (All / Settings) painted immediately with the palette (no hollow shell flash) */
 [role="dialog"]:has([cmdk-root]) [cmdk-root] > div:nth-of-type(2) {
   padding: 10px 16px !important;
   gap: 8px !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
   background: rgba(4, 6, 11, 0.36);
-  animation: tngCmdSectionIn 260ms cubic-bezier(0.22, 1, 0.36, 1) 45ms backwards;
 }
 
 [role="dialog"]:has([cmdk-root]) [cmdk-root] > div:nth-of-type(2) > button {
@@ -1187,7 +1179,7 @@ div.fixed.inset-0.z-50.bg-background\/80 {
   padding: 8px 12px 12px !important;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
-  animation: tngCmdSectionIn 280ms cubic-bezier(0.22, 1, 0.36, 1) 75ms backwards !important;
+  animation: none !important;
 }
 
 [role="dialog"]:has([cmdk-root]) [cmdk-list]::-webkit-scrollbar {
@@ -1284,7 +1276,6 @@ div.fixed.inset-0.z-50.bg-background\/80 {
   padding: 0 18px !important;
   background: rgba(4, 5, 9, 0.56) !important;
   border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
-  animation: tngCmdSectionIn 260ms cubic-bezier(0.22, 1, 0.36, 1) 110ms backwards;
 }
 
 [role="dialog"]:has([cmdk-root]) [cmdk-root] > div:last-child span.border {
@@ -1896,10 +1887,14 @@ main:has(img[alt="background pattern"]) form fieldset button:not(:first-of-type)
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body > div:has(main),
-  body:has([role="dialog"][data-state="open"]) > div:has(main),
-  body:has([role="dialog"]:not([data-state="closed"])) > div:has(main),
-  body:has([data-radix-popper-content-wrapper] > [role="menu"].w-52) > div:has(main),
+  header.sticky,
+  body > div:has(main) main,
+  body:has([role="dialog"][data-state="open"]) header.sticky,
+  body:has([role="dialog"]:not([data-state="closed"])) header.sticky,
+  body:has([role="dialog"][data-state="open"]) > div:has(main) main,
+  body:has([role="dialog"]:not([data-state="closed"])) > div:has(main) main,
+  body:has([data-radix-popper-content-wrapper] > [role="menu"].w-52) header.sticky,
+  body:has([data-radix-popper-content-wrapper] > [role="menu"].w-52) > div:has(main) main,
   div.fixed.inset-0.z-50[class*="backdrop-blur"],
   main div.grid.grid-cols-1.gap-4 > button,
   main div.grid.grid-cols-1.gap-4 > a,
@@ -1908,9 +1903,6 @@ main:has(img[alt="background pattern"]) form fieldset button:not(:first-of-type)
   table tbody tr > td,
   [role="dialog"],
   [role="dialog"]:has([cmdk-root]),
-  [role="dialog"]:has([cmdk-root]) [cmdk-root] > div:nth-of-type(2),
-  [role="dialog"]:has([cmdk-root]) [cmdk-list],
-  [role="dialog"]:has([cmdk-root]) [cmdk-root] > div:last-child,
   [role="dialog"].slide-in-from-right,
   [role="dialog"].slide-in-from-right > div:first-of-type > a,
   [role="dialog"].slide-in-from-right > div:first-of-type > button,
