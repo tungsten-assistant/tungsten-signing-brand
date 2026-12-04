@@ -111,6 +111,26 @@ html.dark,
   }
 }
 
+@keyframes tngDrawerRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0) scale(0.985, 1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+}
+
+@keyframes tngScrimFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
 html,
 body {
   min-height: 100dvh;
@@ -822,15 +842,28 @@ main button[role="combobox"]:active {
   animation: tngPopoverBloom 220ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
 }
 
-/* Compact 2-column Obsidian Glass action menu for long document row menus on desktop; 1-column scrollable on mobile */
-@media (min-width: 520px) {
+/* Compact 2-column Obsidian Glass action menu on desktop; Apple HIG / M3 Expressive floating bottom drawer on mobile */
+@media (min-width: 640px) {
   [role="menu"].w-52 {
-    width: 356px !important;
+    width: 364px !important;
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 3px 6px !important;
-    padding: 10px !important;
+    gap: 4px 6px !important;
+    padding: 12px !important;
+    border-radius: 24px !important;
     overflow: visible;
+  }
+
+  @supports (corner-shape: superellipse(1.85)) {
+    [role="menu"].w-52 {
+      border-radius: 28px !important;
+      corner-shape: superellipse(1.85);
+    }
+
+    [role="menu"].w-52 > [role="menuitem"] {
+      border-radius: 14px !important;
+      corner-shape: superellipse(1.85);
+    }
   }
 
   [role="menu"].w-52 > :not([role="menuitem"]) {
@@ -852,7 +885,8 @@ main button[role="combobox"]:active {
   }
 
   [role="menu"].w-52 > [role="menuitem"] {
-    padding: 8px 10px !important;
+    padding: 9px 10px !important;
+    border-radius: 12px !important;
     font-size: 13px !important;
     white-space: nowrap;
   }
@@ -868,13 +902,153 @@ main button[role="combobox"]:active {
   }
 }
 
-@media (max-width: 519px) {
+/* Mobile (< 640px): Native-grade Floating Bottom Action Drawer (Apple HIG + Material 3 Expressive) */
+@media (max-width: 639px) {
+  [data-radix-popper-content-wrapper]:has(> [role="menu"].w-52) {
+    position: fixed !important;
+    inset: auto 0 0 0 !important;
+    top: auto !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    transform: none !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 90 !important;
+  }
+
+  /* Soft atmospheric backdrop scrim behind the drawer */
+  [data-radix-popper-content-wrapper]:has(> [role="menu"].w-52)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(2, 4, 10, 0.64);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    pointer-events: none;
+    animation: tngScrimFade 240ms ease-out both;
+  }
+
   [role="menu"].w-52 {
-    width: min(272px, calc(100vw - 24px)) !important;
-    max-height: min(68dvh, 400px) !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: min(76dvh, 560px) !important;
     overflow-y: auto !important;
     -webkit-overflow-scrolling: touch;
-    padding: 8px !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    padding: 12px 14px 16px !important;
+    border-radius: 32px !important;
+    background: linear-gradient(180deg, rgba(16, 20, 32, 0.94) 0%, rgba(9, 11, 18, 0.98) 100%) !important;
+    backdrop-filter: blur(32px) saturate(165%) !important;
+    -webkit-backdrop-filter: blur(32px) saturate(165%) !important;
+    border: none !important;
+    box-shadow:
+      inset 0 0 0 1px rgba(107, 212, 255, 0.24),
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px 0 rgba(36, 128, 255, 0.2),
+      0 -12px 48px rgba(0, 0, 0, 0.72),
+      0 24px 64px rgba(0, 0, 0, 0.85) !important;
+    transform-origin: bottom center !important;
+    animation: tngDrawerRise 380ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  }
+
+  /* Tactile iOS / Material Expressive top grab handle */
+  [role="menu"].w-52::before {
+    content: "";
+    grid-column: 1 / -1;
+    display: block;
+    width: 38px;
+    height: 4.5px;
+    margin: 2px auto 6px;
+    border-radius: 9999px;
+    background: rgba(244, 239, 229, 0.28);
+  }
+
+  [role="menu"].w-52 > :not([role="menuitem"]) {
+    grid-column: 1 / -1 !important;
+  }
+
+  [role="menu"].w-52 > div:not([role="menuitem"]) {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em;
+    color: #8c8981 !important;
+    padding: 4px 6px 2px !important;
+  }
+
+  [role="menu"].w-52 > :not([role="menuitem"]):not(:first-child) {
+    margin-top: 6px !important;
+    padding-top: 10px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Tactile >=48px thumb-zone tiles with concentric inner corners (32px outer - 14px inset = 18px inner) */
+  [role="menu"].w-52 > [role="menuitem"] {
+    min-height: 48px !important;
+    padding: 12px 12px !important;
+    border-radius: 18px !important;
+    background: rgba(255, 255, 255, 0.045) !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    color: #f4efe5 !important;
+    gap: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Span full width on the final trailing item so the bottom row feels balanced and wide labels never clip */
+  [role="menu"].w-52 > [role="menuitem"]:last-child {
+    grid-column: 1 / -1 !important;
+    justify-content: center;
+  }
+
+  [role="menu"].w-52 > [role="menuitem"] svg {
+    width: 17px !important;
+    height: 17px !important;
+    flex-shrink: 0;
+    margin-right: 2px !important;
+    color: rgba(244, 239, 229, 0.78);
+  }
+
+  [role="menu"].w-52 > [role="menuitem"][data-highlighted]:not([data-disabled]),
+  [role="menu"].w-52 > [role="menuitem"]:not([data-disabled]):hover {
+    background: rgba(245, 125, 32, 0.16) !important;
+    border-color: rgba(245, 125, 32, 0.55) !important;
+    color: #faf6ee !important;
+    transform: none !important;
+    box-shadow:
+      0 8px 20px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  }
+
+  [role="menu"].w-52 > [role="menuitem"]:not([data-disabled]):active {
+    background: rgba(245, 125, 32, 0.24) !important;
+    border-color: rgba(245, 125, 32, 0.82) !important;
+    transform: scale(0.965) !important;
+    transition-duration: 65ms !important;
+  }
+
+  /* Continuous superellipse enhancement where supported (Chrome / Safari) */
+  @supports (corner-shape: superellipse(1.85)) {
+    [role="menu"].w-52 {
+      border-radius: 38px !important;
+      corner-shape: superellipse(1.85);
+    }
+
+    [role="menu"].w-52 > [role="menuitem"] {
+      border-radius: 21px !important;
+      corner-shape: superellipse(1.85);
+    }
   }
 }
 
@@ -1092,6 +1266,8 @@ main:has(img[alt="background pattern"]) form fieldset button:not(:first-of-type)
   table tbody tr,
   [role="dialog"],
   [role="menu"],
+  [role="menu"].w-52,
+  [data-radix-popper-content-wrapper]:has(> [role="menu"].w-52)::before,
   [role="listbox"],
   [data-radix-popper-content-wrapper] > div,
   [role="menuitem"],
