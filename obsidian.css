@@ -1,5 +1,6 @@
 :root,
-.dark,
+html.dark,
+.dark:not(.dark-mode-disabled),
 .dark-mode-disabled,
 .documenso-branded {
   --background: 220 27% 2%;
@@ -13,6 +14,7 @@
   --muted-foreground: 40 7% 64%;
   --widget: 227 27% 6%;
   --widget-foreground: 40 41% 93%;
+  --envelope-editor-background: 220 27% 3%;
   --border: 220 18% 18%;
   --input: 220 18% 18%;
   --primary: 26 91% 54%;
@@ -173,17 +175,19 @@ main > div > div.max-w-screen-xl {
 
 /* Folder cards & dark interactive surfaces */
 main a[href*="/folders/"],
+main div.group.relative.rounded-lg.border,
 main div.rounded-lg.border.bg-card,
 main button.rounded-lg.border,
 main div[role="button"].rounded-lg.border {
-  background: linear-gradient(180deg, rgba(12, 14, 21, 0.68) 0%, rgba(9, 10, 15, 0.82) 100%) !important;
-  backdrop-filter: blur(22px) saturate(145%);
-  -webkit-backdrop-filter: blur(22px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  background: linear-gradient(180deg, rgba(12, 14, 21, 0.72) 0%, rgba(9, 10, 15, 0.84) 100%) !important;
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: none !important;
   border-radius: 18px !important;
   box-shadow:
-    inset 0 1px 0 rgba(107, 212, 255, 0.14),
-    0 12px 28px rgba(0, 0, 0, 0.36);
+    inset 0 0 0 1px rgba(107, 212, 255, 0.2),
+    inset 0 -1px 0 rgba(36, 128, 255, 0.16),
+    0 14px 32px rgba(0, 0, 0, 0.42) !important;
   transform-origin: center center;
   transition:
     background 220ms ease,
@@ -194,18 +198,19 @@ main div[role="button"].rounded-lg.border {
 
 @media (hover: hover) {
   main a[href*="/folders/"]:hover,
+  main div.group.relative.rounded-lg.border:hover,
   main button.rounded-lg.border:hover,
   main div[role="button"].rounded-lg.border:hover {
     background: rgba(11, 13, 20, 0.94) !important;
-    border-color: rgba(245, 125, 32, 0.78) !important;
     transform: translateY(-2px);
     box-shadow:
       0 16px 34px rgba(0, 0, 0, 0.48),
       0 0 0 3px rgba(245, 125, 32, 0.14),
-      inset 0 1px 0 rgba(107, 212, 255, 0.18);
+      inset 0 0 0 1px rgba(245, 125, 32, 0.78) !important;
   }
 
   main a[href*="/folders/"]:hover svg,
+  main div.group.relative.rounded-lg.border:hover svg,
   main button.rounded-lg.border:hover svg,
   main div[role="button"].rounded-lg.border:hover svg {
     color: #f57d20;
@@ -215,10 +220,27 @@ main div[role="button"].rounded-lg.border {
 }
 
 main a[href*="/folders/"]:active,
+main div.group.relative.rounded-lg.border:active,
 main button.rounded-lg.border:active,
 main div[role="button"].rounded-lg.border:active {
   transform: translateY(1px) scale(1.012, 0.985) !important;
   transition-duration: 70ms !important;
+}
+
+/* Team avatars (T badge in header and Documents heading): obsidian glass medallion instead of flat grey */
+header span.rounded-full.border-2,
+main span.rounded-full.border-2 {
+  border: 1px solid rgba(107, 212, 255, 0.28) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 8px 20px rgba(0, 0, 0, 0.44);
+}
+
+header span.rounded-full.border-2 > span.bg-muted,
+main span.rounded-full.border-2 > span.bg-muted {
+  background: linear-gradient(145deg, rgba(16, 26, 46, 0.94) 0%, rgba(8, 10, 16, 0.98) 100%) !important;
+  color: #f4efe5 !important;
+  font-weight: 600;
 }
 
 /* Global dark inputs across dashboard and signing */
@@ -756,6 +778,8 @@ main:has(img[alt="background pattern"]) form fieldset button:not(:first-of-type)
   header.sticky button:active,
   main a[href*="/folders/"],
   main a[href*="/folders/"]:active,
+  main div.group.relative.rounded-lg.border,
+  main div.group.relative.rounded-lg.border:active,
   main button.rounded-lg.border,
   main button.rounded-lg.border:active,
   main div[role="button"].rounded-lg.border,
