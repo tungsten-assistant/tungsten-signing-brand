@@ -983,8 +983,13 @@ main button[role="combobox"]:active {
    DIALOGS, COMMAND+K SPOTLIGHT & WEBSPACE DEPTH STAGING (12 Principles)
    ========================================================================== */
 
-/* Staging & Depth: depress header and main individually so position:sticky NEVER detaches when scrolled */
-body[data-scroll-locked] {
+/* Staging & Depth: lock scroll on <html> (never <body>) so position:sticky header NEVER detaches when scrolled */
+html:has(body[data-scroll-locked]) {
+  overflow: hidden !important;
+}
+
+html body[data-scroll-locked] {
+  overflow: visible !important;
   padding-right: 0 !important;
   margin-right: 0 !important;
   --removed-body-scroll-bar-size: 0px !important;
