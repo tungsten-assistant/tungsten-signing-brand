@@ -135,11 +135,11 @@ html.dark,
 @keyframes tngCellArcIn {
   0% {
     opacity: 0;
-    transform: translate3d(-5px, 7px, 0);
+    transform: translate3d(-4px, 5px, 0);
   }
-  68% {
+  70% {
     opacity: 1;
-    transform: translate3d(0.8px, -1px, 0);
+    transform: translate3d(0.5px, -0.6px, 0);
   }
   100% {
     opacity: 1;
@@ -150,14 +150,11 @@ html.dark,
 @keyframes tngAvatarSettle {
   0% {
     opacity: 0;
-    transform: translate3d(0, 6px, 0) scale(0.76, 1.16);
+    transform: translate3d(0, 4px, 0) scale(0.92, 1.06);
   }
-  58% {
+  62% {
     opacity: 1;
-    transform: translate3d(0, -1.5px, 0) scale(1.07, 0.94);
-  }
-  82% {
-    transform: translate3d(0, 0.5px, 0) scale(0.985, 1.015);
+    transform: translate3d(0, -1px, 0) scale(1.03, 0.98);
   }
   100% {
     opacity: 1;
@@ -168,11 +165,11 @@ html.dark,
 @keyframes tngActionSettle {
   0% {
     opacity: 0;
-    transform: translate3d(7px, 4px, 0) scale(0.94, 1.04);
+    transform: translate3d(-4px, 4px, 0) scale(0.96, 1.03);
   }
-  66% {
+  68% {
     opacity: 1;
-    transform: translate3d(-1px, -0.5px, 0) scale(1.015, 0.99);
+    transform: translate3d(0.5px, -0.5px, 0) scale(1.01, 0.995);
   }
   100% {
     opacity: 1;
@@ -183,45 +180,15 @@ html.dark,
 @keyframes tngCardLand {
   0% {
     opacity: 0;
-    transform: translate3d(0, 8px, 0) scale(0.982, 1.018);
+    transform: translate3d(0, 6px, 0) scale(0.988, 1.012);
   }
-  65% {
+  68% {
     opacity: 1;
-    transform: translate3d(0, -1px, 0) scale(1.005, 0.995);
+    transform: translate3d(0, -0.8px, 0) scale(1.003, 0.997);
   }
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1, 1);
-  }
-}
-
-@keyframes tngPillArrive {
-  0% {
-    opacity: 0;
-    transform: translate3d(-4px, 5px, 0) scale(0.96, 1.03);
-  }
-  70% {
-    opacity: 1;
-    transform: translate3d(0.5px, -0.5px, 0) scale(1.01, 0.995);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1, 1);
-  }
-}
-
-@keyframes tngHeadingGlide {
-  0% {
-    opacity: 0;
-    transform: translate3d(-8px, 3px, 0);
-  }
-  70% {
-    opacity: 1;
-    transform: translate3d(1px, 0, 0);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -342,40 +309,17 @@ main div.grid.grid-cols-1.gap-4 > div.h-full.rounded-lg.border.bg-card {
   -webkit-backdrop-filter: none !important;
 }
 
-/* 12 Principles Staging & Overlapping Entrance for loaded folder cards, heading, filters & pagination (0 CLS) */
+/* 12 Principles Staging & Entrance for loaded folder cards (static chrome stays rock-steady; 0 CLS) */
 main div.grid.grid-cols-1.gap-4 > button,
 main div.grid.grid-cols-1.gap-4 > a,
 main div.grid.grid-cols-1.gap-4 > div.group.relative {
   transform-origin: center bottom;
-  animation: tngCardLand 360ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: tngCardLand 300ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-main div.grid.grid-cols-1.gap-4 > :nth-child(2) { animation-delay: 40ms; }
-main div.grid.grid-cols-1.gap-4 > :nth-child(3) { animation-delay: 80ms; }
-main div.grid.grid-cols-1.gap-4 > :nth-child(4) { animation-delay: 120ms; }
-
-main span.rounded-full.border-2 {
-  animation: tngAvatarSettle 400ms cubic-bezier(0.22, 1, 0.36, 1) 40ms backwards;
-}
-
-main h2.text-4xl {
-  animation: tngHeadingGlide 340ms cubic-bezier(0.22, 1, 0.36, 1) 75ms backwards;
-}
-
-main div.mt-8.flex.flex-wrap > * {
-  transform-origin: center bottom;
-  animation: tngPillArrive 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-
-main div.mt-8.flex.flex-wrap > :nth-child(1) { animation-delay: 90ms; }
-main div.mt-8.flex.flex-wrap > :nth-child(2) { animation-delay: 120ms; }
-main div.mt-8.flex.flex-wrap > :nth-child(3) { animation-delay: 150ms; }
-main div.mt-8.flex.flex-wrap > :nth-child(4) { animation-delay: 180ms; }
-main div.mt-8.flex.flex-wrap > :nth-child(5) { animation-delay: 210ms; }
-
-div.rounded-md.border:has(table) + div.mt-8 {
-  animation: tngPillArrive 320ms cubic-bezier(0.22, 1, 0.36, 1) 140ms backwards;
-}
+main div.grid.grid-cols-1.gap-4 > :nth-child(2) { animation-delay: 30ms; }
+main div.grid.grid-cols-1.gap-4 > :nth-child(3) { animation-delay: 60ms; }
+main div.grid.grid-cols-1.gap-4 > :nth-child(4) { animation-delay: 90ms; }
 
 /* Folder cards & dark interactive surfaces */
 main a[href*="/folders/"],
@@ -546,6 +490,12 @@ div.rounded-xl.border:has(table) > div.overflow-auto {
 
 /* Lock 7-column Documents table widths on desktop so skeleton and loaded columns never shift */
 @media (min-width: 1024px) {
+  div.rounded-md.border:has(table) > div.overflow-auto,
+  div.rounded-lg.border:has(table) > div.overflow-auto,
+  div.rounded-xl.border:has(table) > div.overflow-auto {
+    overflow: hidden !important;
+  }
+
   div.rounded-md.border:has(table) table:has(thead th:nth-child(7)) {
     table-layout: fixed !important;
   }
@@ -607,39 +557,39 @@ table tbody tr {
     box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 12 Principles choreographed cell entrance on loaded rows only (skeletons stay calm; 0 CLS, no scrollbar) */
+/* 12 Principles choreographed cell entrance on loaded rows only (tight liquid wave; 0 CLS, zero scrollbar) */
 table tbody tr:not(:has(.animate-pulse)):nth-child(1) { --tng-row-delay: 0ms; }
-table tbody tr:not(:has(.animate-pulse)):nth-child(2) { --tng-row-delay: 38ms; }
-table tbody tr:not(:has(.animate-pulse)):nth-child(3) { --tng-row-delay: 76ms; }
-table tbody tr:not(:has(.animate-pulse)):nth-child(4) { --tng-row-delay: 114ms; }
-table tbody tr:not(:has(.animate-pulse)):nth-child(5) { --tng-row-delay: 152ms; }
-table tbody tr:not(:has(.animate-pulse)):nth-child(6) { --tng-row-delay: 190ms; }
-table tbody tr:not(:has(.animate-pulse)):nth-child(7) { --tng-row-delay: 228ms; }
-table tbody tr:not(:has(.animate-pulse)):nth-child(8) { --tng-row-delay: 266ms; }
-table tbody tr:not(:has(.animate-pulse)):nth-child(9) { --tng-row-delay: 304ms; }
-table tbody tr:not(:has(.animate-pulse)):nth-child(10) { --tng-row-delay: 342ms; }
+table tbody tr:not(:has(.animate-pulse)):nth-child(2) { --tng-row-delay: 26ms; }
+table tbody tr:not(:has(.animate-pulse)):nth-child(3) { --tng-row-delay: 52ms; }
+table tbody tr:not(:has(.animate-pulse)):nth-child(4) { --tng-row-delay: 78ms; }
+table tbody tr:not(:has(.animate-pulse)):nth-child(5) { --tng-row-delay: 104ms; }
+table tbody tr:not(:has(.animate-pulse)):nth-child(6) { --tng-row-delay: 130ms; }
+table tbody tr:not(:has(.animate-pulse)):nth-child(7) { --tng-row-delay: 156ms; }
+table tbody tr:not(:has(.animate-pulse)):nth-child(8) { --tng-row-delay: 182ms; }
+table tbody tr:not(:has(.animate-pulse)):nth-child(9) { --tng-row-delay: 208ms; }
+table tbody tr:not(:has(.animate-pulse)):nth-child(10) { --tng-row-delay: 234ms; }
 
 table tbody tr:not(:has(.animate-pulse)) > td {
-  animation: tngCellArcIn 340ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--tng-row-delay, 0ms) + var(--tng-col-delay, 0ms)) backwards;
+  animation: tngCellArcIn 280ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--tng-row-delay, 0ms) + var(--tng-col-delay, 0ms)) backwards;
 }
 
 table tbody tr:not(:has(.animate-pulse)) > td:nth-child(1) { --tng-col-delay: 0ms; }
-table tbody tr:not(:has(.animate-pulse)) > td:nth-child(2) { --tng-col-delay: 16ms; }
-table tbody tr:not(:has(.animate-pulse)) > td:nth-child(3) { --tng-col-delay: 30ms; }
-table tbody tr:not(:has(.animate-pulse)) > td:nth-child(4) { --tng-col-delay: 48ms; }
+table tbody tr:not(:has(.animate-pulse)) > td:nth-child(2) { --tng-col-delay: 12ms; }
+table tbody tr:not(:has(.animate-pulse)) > td:nth-child(3) { --tng-col-delay: 24ms; }
+table tbody tr:not(:has(.animate-pulse)) > td:nth-child(4) { --tng-col-delay: 36ms; }
 table tbody tr:not(:has(.animate-pulse)) > td:nth-child(5) { animation: none; }
-table tbody tr:not(:has(.animate-pulse)) > td:nth-child(6) { --tng-col-delay: 80ms; }
+table tbody tr:not(:has(.animate-pulse)) > td:nth-child(6) { --tng-col-delay: 58ms; }
 
-/* Secondary action + squash-and-stretch pop on recipient avatar medallions */
+/* Secondary action + subtle optical squash-and-stretch on recipient avatar medallions */
 table tbody tr:not(:has(.animate-pulse)) > td:nth-child(5) > * {
   transform-origin: center center;
-  animation: tngAvatarSettle 420ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--tng-row-delay, 0ms) + 64ms) backwards;
+  animation: tngAvatarSettle 320ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--tng-row-delay, 0ms) + 48ms) backwards;
 }
 
 /* Trailing follow-through + subtle elastic settle on right-hand row actions */
 table tbody tr:not(:has(.animate-pulse)) > td:nth-child(7) {
-  transform-origin: right center;
-  animation: tngActionSettle 360ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--tng-row-delay, 0ms) + 96ms) backwards;
+  transform-origin: center center;
+  animation: tngActionSettle 300ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--tng-row-delay, 0ms) + 70ms) backwards;
 }
 
 @media (hover: hover) {
@@ -1629,10 +1579,6 @@ main:has(img[alt="background pattern"]) form fieldset button:not(:first-of-type)
   main div.grid.grid-cols-1.gap-4 > button,
   main div.grid.grid-cols-1.gap-4 > a,
   main div.grid.grid-cols-1.gap-4 > div.group.relative,
-  main span.rounded-full.border-2,
-  main h2.text-4xl,
-  main div.mt-8.flex.flex-wrap > *,
-  div.rounded-md.border:has(table) + div.mt-8,
   table tbody tr,
   table tbody tr > td,
   table tbody tr > td:nth-child(5) > *,
