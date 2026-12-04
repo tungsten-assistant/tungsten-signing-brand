@@ -192,6 +192,33 @@ html.dark,
   }
 }
 
+/* Command+K Spotlight palette entrance: anticipation arc + subtle squash-and-stretch + follow-through */
+@keyframes tngCmdPaletteIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -16px, 0) scale(0.945, 1.035);
+  }
+  64% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0) scale(1.008, 0.994);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+}
+
+@keyframes tngCmdSectionIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 html {
   scrollbar-gutter: stable;
 }
@@ -391,8 +418,8 @@ main span.rounded-full.border-2 > span.bg-muted {
   font-weight: 600;
 }
 
-/* Global dark inputs across dashboard and signing */
-input:not([type="checkbox"]):not([type="radio"]),
+/* Global dark inputs across dashboard and signing (exclude borderless Command+K Spotlight input) */
+input:not([type="checkbox"]):not([type="radio"]):not([cmdk-input]),
 textarea {
   background: rgba(7, 8, 12, 0.84) !important;
   border: 1px solid rgba(255, 255, 255, 0.13) !important;
@@ -406,17 +433,17 @@ textarea {
     box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-input:not([type="checkbox"]):not([type="radio"])::placeholder,
+input:not([type="checkbox"]):not([type="radio"]):not([cmdk-input])::placeholder,
 textarea::placeholder {
   color: #8c8981 !important;
 }
 
-input:not([type="checkbox"]):not([type="radio"]):hover,
+input:not([type="checkbox"]):not([type="radio"]):not([cmdk-input]):hover,
 textarea:hover {
   border-color: rgba(255, 255, 255, 0.24) !important;
 }
 
-input:not([type="checkbox"]):not([type="radio"]):focus,
+input:not([type="checkbox"]):not([type="radio"]):not([cmdk-input]):focus,
 textarea:focus {
   background: rgba(9, 11, 16, 0.96) !important;
   border-color: rgba(245, 125, 32, 0.84) !important;
@@ -577,14 +604,8 @@ table tbody tr:not(:has(.animate-pulse)) > td:nth-child(1) { --tng-col-delay: 0m
 table tbody tr:not(:has(.animate-pulse)) > td:nth-child(2) { --tng-col-delay: 12ms; }
 table tbody tr:not(:has(.animate-pulse)) > td:nth-child(3) { --tng-col-delay: 24ms; }
 table tbody tr:not(:has(.animate-pulse)) > td:nth-child(4) { --tng-col-delay: 36ms; }
-table tbody tr:not(:has(.animate-pulse)) > td:nth-child(5) { animation: none; }
+table tbody tr:not(:has(.animate-pulse)) > td:nth-child(5) { --tng-col-delay: 46ms; }
 table tbody tr:not(:has(.animate-pulse)) > td:nth-child(6) { --tng-col-delay: 58ms; }
-
-/* Secondary action + subtle optical squash-and-stretch on recipient avatar medallions */
-table tbody tr:not(:has(.animate-pulse)) > td:nth-child(5) > * {
-  transform-origin: center center;
-  animation: tngAvatarSettle 320ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--tng-row-delay, 0ms) + 48ms) backwards;
-}
 
 /* Trailing follow-through + subtle elastic settle on right-hand row actions */
 table tbody tr:not(:has(.animate-pulse)) > td:nth-child(7) {
@@ -970,8 +991,40 @@ main button[role="combobox"]:active {
 }
 
 /* ==========================================================================
-   DIALOGS, MENUS & POPOVERS (Obsidian Optical Glass + Staggered Follow-Through)
+   DIALOGS, COMMAND+K SPOTLIGHT & WEBSPACE DEPTH STAGING (12 Principles)
    ========================================================================== */
+
+/* Staging & Depth: smoothly depress, scale down, dim, and blur the entire webspace behind open modals & mobile drawers */
+body > div:has(main) {
+  transform-origin: center 35vh;
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:has([role="dialog"][data-state="open"]) > div:has(main),
+body:has([role="dialog"]:not([data-state="closed"])) > div:has(main) {
+  transform: scale(0.968) translate3d(0, 4px, 0);
+  filter: blur(6px) brightness(0.54) saturate(0.84);
+}
+
+@media (max-width: 639px) {
+  body:has([data-radix-popper-content-wrapper] > [role="menu"].w-52) > div:has(main) {
+    transform: scale(0.962) translate3d(0, 4px, 0);
+    filter: blur(5px) brightness(0.56) saturate(0.84);
+  }
+}
+
+/* Deep Obsidian dimming scrim on all Radix Dialog overlays (fixes washed-out bg-foreground/40 fog) */
+div.fixed.inset-0.z-50[class*="backdrop-blur"],
+div.fixed.inset-0.z-50.bg-foreground\/40,
+div.fixed.inset-0.z-50.bg-background\/80 {
+  background: rgba(2, 4, 10, 0.72) !important;
+  backdrop-filter: blur(12px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(140%) !important;
+  animation: tngScrimFade 260ms ease-out both;
+}
+
 [role="dialog"] {
   background: linear-gradient(180deg, rgba(12, 14, 21, 0.92) 0%, rgba(9, 10, 15, 0.97) 100%) !important;
   backdrop-filter: blur(26px) saturate(155%);
@@ -984,6 +1037,259 @@ main button[role="combobox"]:active {
     0 28px 64px rgba(0, 0, 0, 0.75) !important;
   color: #f4efe5;
   animation: tngDialogBloom 300ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+/* Command+K Spotlight Palette (Apple HIG / Raycast Obsidian Optical Glass + 12 Principles) */
+[role="dialog"]:has([cmdk-root]) {
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 26px !important;
+  width: min(608px, calc(100vw - 24px)) !important;
+  max-width: min(608px, calc(100vw - 24px)) !important;
+  max-height: min(560px, 76dvh) !important;
+  background: linear-gradient(180deg, rgba(16, 20, 32, 0.94) 0%, rgba(9, 11, 18, 0.98) 100%) !important;
+  backdrop-filter: blur(34px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(165%) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(107, 212, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(36, 128, 255, 0.2),
+    0 36px 90px rgba(0, 0, 0, 0.86),
+    0 10px 28px rgba(0, 0, 0, 0.56) !important;
+  transform-origin: center top;
+  animation: tngCmdPaletteIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-root] {
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+/* Seamless borderless Spotlight search header */
+[role="dialog"]:has([cmdk-root]) [cmdk-input-wrapper] {
+  padding: 0 18px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-input-wrapper] svg {
+  width: 18px !important;
+  height: 18px !important;
+  margin-right: 12px !important;
+  color: #a8a49c !important;
+  opacity: 0.9 !important;
+}
+
+[role="dialog"]:has([cmdk-root]) input[cmdk-input],
+[role="dialog"]:has([cmdk-root]) input[cmdk-input]:hover,
+[role="dialog"]:has([cmdk-root]) input[cmdk-input]:focus {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  height: 58px !important;
+  padding: 0 58px 0 0 !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em;
+  color: #f4efe5 !important;
+}
+
+[role="dialog"]:has([cmdk-root]) input[cmdk-input]::placeholder {
+  color: #7c7972 !important;
+  font-weight: 400;
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-root] > div:first-of-type > button {
+  right: 16px !important;
+  height: 26px;
+  padding: 0 9px !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  color: #a8a49c !important;
+  font-size: 11px !important;
+  font-weight: 500;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-root] > div:first-of-type > button:hover {
+  background: rgba(255, 255, 255, 0.11) !important;
+  border-color: rgba(245, 125, 32, 0.45) !important;
+  color: #faf6ee !important;
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-root] > div:first-of-type > button:active {
+  transform: translateY(-50%) scale(0.93) !important;
+  transition-duration: 65ms;
+}
+
+/* Filter tabs (All / Settings) with overlapping entrance */
+[role="dialog"]:has([cmdk-root]) [cmdk-root] > div:nth-of-type(2) {
+  padding: 10px 16px !important;
+  gap: 8px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  background: rgba(4, 6, 11, 0.36);
+  animation: tngCmdSectionIn 260ms cubic-bezier(0.22, 1, 0.36, 1) 45ms backwards;
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-root] > div:nth-of-type(2) > button {
+  height: 31px !important;
+  padding: 0 13px !important;
+  border-radius: 9999px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: #a8a49c !important;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-root] > div:nth-of-type(2) > button:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #f4efe5 !important;
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-root] > div:nth-of-type(2) > button[aria-pressed="true"] {
+  background: rgba(245, 125, 32, 0.16) !important;
+  border-color: rgba(245, 125, 32, 0.5) !important;
+  color: #faf6ee !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-root] > div:nth-of-type(2) > button:active {
+  transform: scale(0.95) !important;
+  transition-duration: 65ms;
+}
+
+/* Sleek scrollable command list + custom translucent scrollbar */
+[role="dialog"]:has([cmdk-root]) [cmdk-list] {
+  padding: 8px 10px 12px !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  animation: tngCmdSectionIn 280ms cubic-bezier(0.22, 1, 0.36, 1) 75ms backwards;
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-list]::-webkit-scrollbar {
+  width: 6px;
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-list]::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-list]::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-list]::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-group]:not(:first-child) {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-group-heading] {
+  text-transform: none !important;
+  letter-spacing: 0.015em !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  color: #8c8981 !important;
+  padding: 6px 12px 6px !important;
+}
+
+/* Tactile Command+K rows with concentric corners & zero horizontal edge-clipping */
+[role="dialog"]:has([cmdk-root]) [cmdk-item] {
+  min-height: 46px;
+  padding: 7px 10px !important;
+  margin: 2px 0;
+  border-radius: 14px !important;
+  border: 1px solid transparent !important;
+  color: #e6e0d5 !important;
+  animation: none !important;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    box-shadow 180ms ease,
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-item] a > span:first-child,
+[role="dialog"]:has([cmdk-root]) [cmdk-item] > span:first-child {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.045) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: #a8a49c !important;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-item][aria-selected="true"],
+[role="dialog"]:has([cmdk-root]) [cmdk-item]:hover {
+  background: rgba(245, 125, 32, 0.13) !important;
+  border-color: rgba(245, 125, 32, 0.32) !important;
+  color: #faf6ee !important;
+  transform: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-item][aria-selected="true"] a > span:first-child,
+[role="dialog"]:has([cmdk-root]) [cmdk-item][aria-selected="true"] > span:first-child,
+[role="dialog"]:has([cmdk-root]) [cmdk-item]:hover a > span:first-child,
+[role="dialog"]:has([cmdk-root]) [cmdk-item]:hover > span:first-child {
+  background: rgba(245, 125, 32, 0.18) !important;
+  border-color: rgba(245, 125, 32, 0.44) !important;
+  color: #f57d20 !important;
+  transform: scale(1.04);
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-item]:active {
+  transform: scale(0.988) !important;
+  transition-duration: 65ms !important;
+}
+
+/* Command+K footer bar with refined keycap pills */
+[role="dialog"]:has([cmdk-root]) [cmdk-root] > div:last-child {
+  height: 42px !important;
+  padding: 0 18px !important;
+  background: rgba(4, 5, 9, 0.56) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  animation: tngCmdSectionIn 260ms cubic-bezier(0.22, 1, 0.36, 1) 110ms backwards;
+}
+
+[role="dialog"]:has([cmdk-root]) [cmdk-root] > div:last-child span.border {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  border-radius: 6px !important;
+  color: #d4cfc6 !important;
+}
+
+@supports (corner-shape: superellipse(1.85)) {
+  [role="dialog"]:has([cmdk-root]) {
+    border-radius: 30px !important;
+    corner-shape: superellipse(1.85);
+  }
+
+  [role="dialog"]:has([cmdk-root]) [cmdk-item] {
+    border-radius: 16px !important;
+    corner-shape: superellipse(1.85);
+  }
 }
 
 [role="dialog"] img[alt="Tungsten Media logo"] {
@@ -1576,13 +1882,21 @@ main:has(img[alt="background pattern"]) form fieldset button:not(:first-of-type)
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body > div:has(main),
+  body:has([role="dialog"][data-state="open"]) > div:has(main),
+  body:has([role="dialog"]:not([data-state="closed"])) > div:has(main),
+  body:has([data-radix-popper-content-wrapper] > [role="menu"].w-52) > div:has(main),
+  div.fixed.inset-0.z-50[class*="backdrop-blur"],
   main div.grid.grid-cols-1.gap-4 > button,
   main div.grid.grid-cols-1.gap-4 > a,
   main div.grid.grid-cols-1.gap-4 > div.group.relative,
   table tbody tr,
   table tbody tr > td,
-  table tbody tr > td:nth-child(5) > *,
   [role="dialog"],
+  [role="dialog"]:has([cmdk-root]),
+  [role="dialog"]:has([cmdk-root]) [cmdk-root] > div:nth-of-type(2),
+  [role="dialog"]:has([cmdk-root]) [cmdk-list],
+  [role="dialog"]:has([cmdk-root]) [cmdk-root] > div:last-child,
   [role="dialog"].slide-in-from-right,
   [role="dialog"].slide-in-from-right > div:first-of-type > a,
   [role="dialog"].slide-in-from-right > div:first-of-type > button,
