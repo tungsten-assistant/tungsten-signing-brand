@@ -126,7 +126,7 @@ for (const [srcName, dstName] of fontFiles) {
   fs.copyFileSync(`${BRAND}/fonts/${srcName}`, `${BUILD}/client/fonts/${dstName}`);
 }
 const fontCss = fontFiles
-  .map(([, dstName, weight, style]) => `@font-face{font-family:"Autospawn Sans";src:url(/fonts/${dstName}) format("truetype");font-weight:${weight};font-style:${style};font-display:swap}`)
+  .map(([, dstName, weight, style]) => `@font-face{font-family:"Autospawn Sans";src:url(/fonts/${dstName}) format("truetype");font-weight:${weight};font-style:${style};font-display:block}`)
   .join('');
 
 const ORANGE = '26 91% 54%';
@@ -182,11 +182,12 @@ for (const f of css) {
 
 const docIndexHits = fs.readdirSync(assetDir).filter((f) => /^documents\._index-[\w-]+\.js$/.test(f));
 let stabilizedDocTable = 0;
+let fixedClientSkeleton = 0;
 for (const f of docIndexHits) {
   const full = `${assetDir}/${f}`;
   const src = read(full);
   if (!src.includes('onMoveDocument:i?()=>i(d.original.envelopeId):void 0')) continue;
-  const out = src
+  let out = src
     .replace(
       'const{_:m,i18n:l}=Q(),u=Te(),[p,g]=C.useTransition(),c=_e(),E=C.useMemo(()=>{',
       'const{_:m,i18n:l}=Q(),u=Te(),__tngMove=C.useRef(i);__tngMove.current=i;const[p,g]=C.useTransition(),c=_e(),E=C.useMemo(()=>{',
@@ -195,12 +196,40 @@ for (const f of docIndexHits) {
       'onMoveDocument:i?()=>i(d.original.envelopeId):void 0})]})}),f},[u,i,o])',
       'onMoveDocument:__tngMove.current?()=>__tngMove.current?.(d.original.envelopeId):void 0})]})}),f},[u?.url,u?.teamEmail?.email,Boolean(i),o])',
     );
-  if (out !== src) {
-    fs.writeFileSync(full, out);
-    stabilizedDocTable += 1;
+  if (out !== src) stabilizedDocTable += 1;
+  const oldClientSkel = 'o&&t.jsx(W,{children:t.jsx(z,{className:"h-4 w-4 rounded"})}),t.jsx(W,{children:t.jsx(z,{className:"h-4 w-40 rounded-full"})}),t.jsx(W,{children:t.jsx(z,{className:"h-4 w-20 rounded-full"})}),t.jsx(W,{className:"py-4",children:t.jsx("div",{className:"flex w-full flex-row items-center",children:t.jsx(z,{className:"h-10 w-10 flex-shrink-0 rounded-full"})})}),t.jsx(W,{children:t.jsx(z,{className:"h-4 w-20 rounded-full"})}),t.jsx(W,{children:t.jsx(z,{className:"h-10 w-24 rounded"})})';
+  const newClientSkel = 'o&&t.jsx(W,{children:t.jsx(z,{className:"h-4 w-4 rounded"})}),t.jsx(W,{children:t.jsx(z,{className:"h-4 w-28 rounded-full"})}),t.jsx(W,{children:t.jsx(z,{className:"h-4 w-48 rounded-full"})}),u!==void 0&&t.jsx(W,{children:t.jsx(z,{className:"h-4 w-24 rounded-full"})}),t.jsx(W,{className:"py-4",children:t.jsx("div",{className:"flex w-full flex-row items-center",children:t.jsx(z,{className:"h-10 w-10 flex-shrink-0 rounded-full"})})}),t.jsx(W,{children:t.jsx(z,{className:"h-4 w-20 rounded-full"})}),t.jsx(W,{children:t.jsx(z,{className:"h-9 w-24 rounded"})})';
+  if (out.includes(oldClientSkel)) {
+    out = out.replace(oldClientSkel, newClientSkel);
+    fixedClientSkeleton += 1;
   }
+  if (out !== src) fs.writeFileSync(full, out);
 }
 need(stabilizedDocTable === 1, `documents table column memo fix: applied to ${stabilizedDocTable} files (expected 1)`);
+need(fixedClientSkeleton === 1, `documents table client skeleton fix: applied to ${fixedClientSkeleton} files (expected 1)`);
+
+let fixedServerSkeleton = 0;
+for (const f of files.filter((f) => /server\/assets\/server-build-[\w-]+\.js$/.test(f))) {
+  const src = read(f);
+  const oldServerSkel = `        enableSelection && /* @__PURE__ */ jsx(TableCell, { children: /* @__PURE__ */ jsx(Skeleton, { className: "h-4 w-4 rounded" }) }),
+        /* @__PURE__ */ jsx(TableCell, { children: /* @__PURE__ */ jsx(Skeleton, { className: "h-4 w-40 rounded-full" }) }),
+        /* @__PURE__ */ jsx(TableCell, { children: /* @__PURE__ */ jsx(Skeleton, { className: "h-4 w-20 rounded-full" }) }),
+        /* @__PURE__ */ jsx(TableCell, { className: "py-4", children: /* @__PURE__ */ jsx("div", { className: "flex w-full flex-row items-center", children: /* @__PURE__ */ jsx(Skeleton, { className: "h-10 w-10 flex-shrink-0 rounded-full" }) }) }),
+        /* @__PURE__ */ jsx(TableCell, { children: /* @__PURE__ */ jsx(Skeleton, { className: "h-4 w-20 rounded-full" }) }),
+        /* @__PURE__ */ jsx(TableCell, { children: /* @__PURE__ */ jsx(Skeleton, { className: "h-10 w-24 rounded" }) })`;
+  const newServerSkel = `        enableSelection && /* @__PURE__ */ jsx(TableCell, { children: /* @__PURE__ */ jsx(Skeleton, { className: "h-4 w-4 rounded" }) }),
+        /* @__PURE__ */ jsx(TableCell, { children: /* @__PURE__ */ jsx(Skeleton, { className: "h-4 w-28 rounded-full" }) }),
+        /* @__PURE__ */ jsx(TableCell, { children: /* @__PURE__ */ jsx(Skeleton, { className: "h-4 w-48 rounded-full" }) }),
+        team !== void 0 && /* @__PURE__ */ jsx(TableCell, { children: /* @__PURE__ */ jsx(Skeleton, { className: "h-4 w-24 rounded-full" }) }),
+        /* @__PURE__ */ jsx(TableCell, { className: "py-4", children: /* @__PURE__ */ jsx("div", { className: "flex w-full flex-row items-center", children: /* @__PURE__ */ jsx(Skeleton, { className: "h-10 w-10 flex-shrink-0 rounded-full" }) }) }),
+        /* @__PURE__ */ jsx(TableCell, { children: /* @__PURE__ */ jsx(Skeleton, { className: "h-4 w-20 rounded-full" }) }),
+        /* @__PURE__ */ jsx(TableCell, { children: /* @__PURE__ */ jsx(Skeleton, { className: "h-9 w-24 rounded" }) })`;
+  if (src.includes(oldServerSkel)) {
+    fs.writeFileSync(f, src.replace(oldServerSkel, newServerSkel));
+    fixedServerSkeleton += 1;
+  }
+}
+need(fixedServerSkeleton === 1, `documents table server skeleton fix: applied to ${fixedServerSkeleton} files (expected 1)`);
 
 if (problems.length) {
   console.error(`Tungsten rebrand failed:\n- ${problems.join('\n- ')}`);
