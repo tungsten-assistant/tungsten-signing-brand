@@ -131,6 +131,17 @@ html.dark,
   }
 }
 
+@keyframes tngNavDrawerIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(36px, 0, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
 html,
 body {
   min-height: 100dvh;
@@ -808,6 +819,128 @@ main button[role="combobox"]:active {
   animation: tngDialogBloom 300ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
 }
 
+[role="dialog"] img[alt="Tungsten Media logo"] {
+  filter: none !important;
+  content: url(/static/tungsten-wordmark-dark.svg);
+  width: 148px;
+  height: 22px;
+  object-fit: contain;
+}
+
+/* Mobile Floating Navigation Drawer (Apple HIG + Material 3 Expressive) */
+[role="dialog"].slide-in-from-right {
+  top: calc(10px + env(safe-area-inset-top, 0px)) !important;
+  right: 10px !important;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important;
+  left: auto !important;
+  height: auto !important;
+  width: min(328px, calc(100vw - 20px)) !important;
+  max-width: min(328px, calc(100vw - 20px)) !important;
+  padding: 22px 18px 20px !important;
+  border-radius: 32px !important;
+  background: linear-gradient(180deg, rgba(16, 20, 32, 0.94) 0%, rgba(9, 11, 18, 0.98) 100%) !important;
+  backdrop-filter: blur(32px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(165%) !important;
+  border: none !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(107, 212, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(36, 128, 255, 0.2),
+    -16px 0 48px rgba(0, 0, 0, 0.72),
+    0 24px 64px rgba(0, 0, 0, 0.85) !important;
+  animation: tngNavDrawerIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+[role="dialog"].slide-in-from-right > div:first-of-type {
+  margin-top: 24px !important;
+  gap: 6px !important;
+}
+
+[role="dialog"].slide-in-from-right > div:first-of-type > a,
+[role="dialog"].slide-in-from-right > div:first-of-type > button {
+  display: flex !important;
+  align-items: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.015em;
+  color: #f4efe5 !important;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[role="dialog"].slide-in-from-right > div:first-of-type > button {
+  margin-top: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(255, 255, 255, 0.06);
+  color: #a8a49c !important;
+}
+
+[role="dialog"].slide-in-from-right > div:first-of-type > a:hover,
+[role="dialog"].slide-in-from-right > div:first-of-type > button:hover {
+  background: rgba(245, 125, 32, 0.14);
+  border-color: rgba(245, 125, 32, 0.45);
+  color: #faf6ee !important;
+}
+
+[role="dialog"].slide-in-from-right > div:first-of-type > a:active,
+[role="dialog"].slide-in-from-right > div:first-of-type > button:active {
+  background: rgba(245, 125, 32, 0.22);
+  border-color: rgba(245, 125, 32, 0.78);
+  transform: scale(0.975);
+  transition-duration: 65ms;
+}
+
+[role="dialog"].slide-in-from-right button:focus:not(:focus-visible),
+[role="dialog"].slide-in-from-right a:focus:not(:focus-visible) {
+  outline: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+[role="dialog"].slide-in-from-right > button[type="button"]:last-child {
+  top: 18px !important;
+  right: 18px !important;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f4efe5;
+  opacity: 0.9 !important;
+  transition: background 180ms ease, border-color 180ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[role="dialog"].slide-in-from-right > button[type="button"]:last-child:active {
+  transform: scale(0.92);
+}
+
+@supports (corner-shape: superellipse(1.85)) {
+  [role="dialog"].slide-in-from-right {
+    border-radius: 38px !important;
+    corner-shape: superellipse(1.85);
+  }
+
+  [role="dialog"].slide-in-from-right > div:first-of-type > a,
+  [role="dialog"].slide-in-from-right > div:first-of-type > button {
+    border-radius: 21px;
+    corner-shape: superellipse(1.85);
+  }
+}
+
 [role="dialog"] > button[type="button"]:last-child svg {
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
 }
@@ -904,6 +1037,19 @@ main button[role="combobox"]:active {
 
 /* Mobile (< 640px): Native-grade Floating Bottom Action Drawer (Apple HIG + Material 3 Expressive) */
 @media (max-width: 639px) {
+  /* Full-viewport atmospheric backdrop scrim behind the floating bottom drawer */
+  body:has([data-radix-popper-content-wrapper] > [role="menu"].w-52)::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 85;
+    background: rgba(2, 4, 10, 0.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    pointer-events: none;
+    animation: tngScrimFade 240ms ease-out both;
+  }
+
   [data-radix-popper-content-wrapper]:has(> [role="menu"].w-52) {
     position: fixed !important;
     inset: auto 0 0 0 !important;
@@ -912,24 +1058,12 @@ main button[role="combobox"]:active {
     right: 0 !important;
     bottom: 0 !important;
     transform: none !important;
+    will-change: auto !important;
     width: 100% !important;
     min-width: 100% !important;
     max-width: 100% !important;
     padding: 0 10px calc(10px + env(safe-area-inset-bottom, 0px)) !important;
     z-index: 90 !important;
-  }
-
-  /* Soft atmospheric backdrop scrim behind the drawer */
-  [data-radix-popper-content-wrapper]:has(> [role="menu"].w-52)::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background: rgba(2, 4, 10, 0.64);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    pointer-events: none;
-    animation: tngScrimFade 240ms ease-out both;
   }
 
   [role="menu"].w-52 {
@@ -991,32 +1125,46 @@ main button[role="combobox"]:active {
   /* Tactile >=48px thumb-zone tiles with concentric inner corners (32px outer - 14px inset = 18px inner) */
   [role="menu"].w-52 > [role="menuitem"] {
     min-height: 48px !important;
-    padding: 12px 12px !important;
+    padding: 12px 10px !important;
     border-radius: 18px !important;
     background: rgba(255, 255, 255, 0.045) !important;
     border: 1px solid rgba(255, 255, 255, 0.09) !important;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    font-size: 13.5px !important;
+    font-size: 13px !important;
     font-weight: 500 !important;
     color: #f4efe5 !important;
-    gap: 8px;
+    gap: 7px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     -webkit-tap-highlight-color: transparent;
   }
 
-  /* Span full width on the final trailing item so the bottom row feels balanced and wide labels never clip */
-  [role="menu"].w-52 > [role="menuitem"]:last-child {
+  [role="menu"].w-52 > [role="menuitem"][data-disabled],
+  [role="menu"].w-52 > [role="menuitem"][aria-disabled="true"] {
+    opacity: 0.36 !important;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border-color: rgba(255, 255, 255, 0.05) !important;
+    box-shadow: none !important;
+  }
+
+  /* Balance odd trailing items cleanly across both Action and Share sections (zero orphan half-rows) */
+  [role="menu"].w-52 > [role="menuitem"]:nth-child(2):has(+ :not([role="menuitem"])),
+  [role="menu"].w-52 > [role="menuitem"]:nth-child(4):has(+ :not([role="menuitem"])),
+  [role="menu"].w-52 > [role="menuitem"]:nth-child(6):has(+ :not([role="menuitem"])),
+  [role="menu"].w-52 > [role="menuitem"]:nth-child(8):has(+ :not([role="menuitem"])),
+  [role="menu"].w-52 > [role="menuitem"]:nth-child(10):has(+ :not([role="menuitem"])),
+  [role="menu"].w-52 > :not([role="menuitem"]):not(:first-child) + [role="menuitem"]:last-child,
+  [role="menu"].w-52 > :not([role="menuitem"]):not(:first-child) + [role="menuitem"] + [role="menuitem"] + [role="menuitem"]:last-child {
     grid-column: 1 / -1 !important;
     justify-content: center;
   }
 
   [role="menu"].w-52 > [role="menuitem"] svg {
-    width: 17px !important;
-    height: 17px !important;
+    width: 16px !important;
+    height: 16px !important;
     flex-shrink: 0;
-    margin-right: 2px !important;
+    margin-right: 1px !important;
     color: rgba(244, 239, 229, 0.78);
   }
 
@@ -1265,9 +1413,12 @@ main:has(img[alt="background pattern"]) form fieldset button:not(:first-of-type)
   main > div > div.max-w-screen-xl,
   table tbody tr,
   [role="dialog"],
+  [role="dialog"].slide-in-from-right,
+  [role="dialog"].slide-in-from-right > div:first-of-type > a,
+  [role="dialog"].slide-in-from-right > div:first-of-type > button,
   [role="menu"],
   [role="menu"].w-52,
-  [data-radix-popper-content-wrapper]:has(> [role="menu"].w-52)::before,
+  body:has([data-radix-popper-content-wrapper] > [role="menu"].w-52)::after,
   [role="listbox"],
   [data-radix-popper-content-wrapper] > div,
   [role="menuitem"],
