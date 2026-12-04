@@ -122,11 +122,10 @@ const fontFiles = [
   ['AutospawnSans-Semibold.ttf', 'autospawn-sans-semibold.ttf', 600, 'normal'],
   ['AutospawnSans-Bold.ttf', 'autospawn-sans-bold.ttf', 700, 'normal'],
 ];
-const presentFonts = fontFiles.filter(([srcName]) => fs.existsSync(`${BRAND}/fonts/${srcName}`));
-for (const [srcName, dstName] of presentFonts) {
+for (const [srcName, dstName] of fontFiles) {
   fs.copyFileSync(`${BRAND}/fonts/${srcName}`, `${BUILD}/client/fonts/${dstName}`);
 }
-const fontCss = presentFonts
+const fontCss = fontFiles
   .map(([, dstName, weight, style]) => `@font-face{font-family:"Autospawn Sans";src:url(/fonts/${dstName}) format("truetype");font-weight:${weight};font-style:${style};font-display:swap}`)
   .join('');
 
@@ -180,6 +179,28 @@ for (const f of css) {
   src = `${fontCss}${src}\n${obsidianCss}\n`;
   fs.writeFileSync(`${assetDir}/${f}`, src);
 }
+
+const docIndexHits = fs.readdirSync(assetDir).filter((f) => /^documents\._index-[\w-]+\.js$/.test(f));
+let stabilizedDocTable = 0;
+for (const f of docIndexHits) {
+  const full = `${assetDir}/${f}`;
+  const src = read(full);
+  if (!src.includes('onMoveDocument:i?()=>i(d.original.envelopeId):void 0')) continue;
+  const out = src
+    .replace(
+      'const{_:m,i18n:l}=Q(),u=Te(),[p,g]=C.useTransition(),c=_e(),E=C.useMemo(()=>{',
+      'const{_:m,i18n:l}=Q(),u=Te(),__tngMove=C.useRef(i);__tngMove.current=i;const[p,g]=C.useTransition(),c=_e(),E=C.useMemo(()=>{',
+    )
+    .replace(
+      'onMoveDocument:i?()=>i(d.original.envelopeId):void 0})]})}),f},[u,i,o])',
+      'onMoveDocument:__tngMove.current?()=>__tngMove.current?.(d.original.envelopeId):void 0})]})}),f},[u?.url,u?.teamEmail?.email,Boolean(i),o])',
+    );
+  if (out !== src) {
+    fs.writeFileSync(full, out);
+    stabilizedDocTable += 1;
+  }
+}
+need(stabilizedDocTable === 1, `documents table column memo fix: applied to ${stabilizedDocTable} files (expected 1)`);
 
 if (problems.length) {
   console.error(`Tungsten rebrand failed:\n- ${problems.join('\n- ')}`);
